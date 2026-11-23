@@ -147,7 +147,7 @@
 <div class="container" id="main-admin-section" style="display: none;">
     <div class="admin-header-actions">
         <div>
-            <a href="index.html" target="_blank" style="color: #007bff; text-decoration: none; font-weight: bold; border: 1px solid #007bff; padding: 5px 10px; border-radius: 4px;">👁️ Mở Trang Hiển Thị (Cho Mọi Người)</a>
+            <a href="#" target="_blank" onclick="openDisplayPage(event)" style="color: #007bff; text-decoration: none; font-weight: bold; border: 1px solid #007bff; padding: 5px 10px; border-radius: 4px; cursor: pointer;">👁️ Mở Trang Hiển Thị (Cho Mọi Người)</a>
         </div>
         <div style="display: flex; gap: 10px;">
             <button class="btn-change-pass" onclick="changePassword()">🔑 Đổi Mật Khẩu</button>
@@ -173,7 +173,7 @@ Bùi Xuân Long
 Nguyễn Thị Lan
 Lê Duy
 Hoàng Hải Hưng
-Nguyễn Văn Hải</textarea>
+Nguyễn Văn Hả</textarea>
             </div>
         </div>
 
@@ -552,6 +552,14 @@ Nguyễn Văn Hải</textarea>
         if (!hasMissed) {
             ul.innerHTML = `<li>Chưa có ai bỏ trực nhật (hoặc chưa có dữ liệu đánh dấu).</li>`;
         }
+    }
+
+    // --- MỞ TRANG HIỂN THỊ CHO MỌI NGƯỜI VỚI THÁNG/NĂM ĐANG CHỌN ---
+    function openDisplayPage(e) {
+        if (e) e.preventDefault();
+        let month = document.getElementById('month').value;
+        let year = document.getElementById('year').value;
+        window.open(`index.html?month=${month}&year=${year}`, '_blank');
     }
 </script>
 
