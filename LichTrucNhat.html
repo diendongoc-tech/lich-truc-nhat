@@ -55,15 +55,68 @@
 
         /* CẤU HÌNH ĐẶC BIỆT KHI IN (PRINT CSS) */
         @media print {
-            @page { size: A4 landscape; margin: 8mm; }
-            body { background-color: white !important; margin: 0 !important; padding: 0 !important; font-family: "Times New Roman", Times, serif !important; }
-            .container { box-shadow: none !important; padding: 0 !important; max-width: 100% !important; border: none !important; background: white !important; }
-            .controls, .action-bar, #next-month-info, .stats-box, .note-text, h2, .btn-print, .btn-stats, .btn-next, .btn-generate, .data-management { display: none !important; }
-            .table-container { margin: 0 !important; overflow: visible !important; }
-            #output { margin-top: 0 !important; }
-            table { font-size: 13px; width: 100%; font-family: "Times New Roman", Times, serif; border-collapse: collapse; }
-            th, td { padding: 4px; border: 1px solid #000 !important; }
-            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            @page { size: A4 landscape; margin: 5mm; }
+            body { 
+                background-color: white !important; 
+                margin: 0 !important; 
+                padding: 0 !important; 
+                font-family: "Times New Roman", Times, serif !important; 
+            }
+            .container { 
+                box-shadow: none !important; 
+                padding: 0 !important; 
+                max-width: 100% !important; 
+                border: none !important; 
+                background: white !important;
+                margin: 0 !important;
+            }
+            /* Ẩn tất cả thành phần quản trị, chỉ để lại bảng lịch */
+            .controls, 
+            .action-bar, 
+            #next-month-info, 
+            .stats-box, 
+            .note-text, 
+            h2, 
+            button, 
+            .btn-print, 
+            .btn-stats, 
+            .btn-next, 
+            .btn-generate, 
+            .data-management,
+            .form-column,
+            .form-group,
+            label,
+            input,
+            select,
+            textarea {
+                display: none !important;
+            }
+            .table-container { 
+                margin: 0 !important; 
+                overflow: visible !important; 
+                border: none !important;
+            }
+            #output { 
+                margin-top: 0 !important; 
+            }
+            table { 
+                font-size: 12px; 
+                width: 100%; 
+                font-family: "Times New Roman", Times, serif; 
+                border-collapse: collapse; 
+                page-break-inside: avoid;
+            }
+            th, td { 
+                padding: 3px; 
+                border: 1px solid #000 !important; 
+                page-break-inside: avoid;
+            }
+            tr { page-break-inside: avoid; }
+            thead { display: table-header-group; }
+            * { 
+                -webkit-print-color-adjust: exact !important; 
+                print-color-adjust: exact !important; 
+            }
         }
     </style>
 </head>
